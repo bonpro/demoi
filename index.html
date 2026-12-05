@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <title>NutriBudget AI – Hệ thống đề xuất thực đơn cá nhân hóa và tối ưu chi phí bằng khoa học dữ liệu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP 3D ==================== -->
+  <section id="login-screen" class="login-stage">
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+
+    <div class="login-card block-3d tilt-3d" data-tilt-max="9">
+      <div class="card-glare"></div>
+
+      <div class="login-brand-row">
+        <div id="login-logo-slot" class="logo-slot">
+          <img src="logo.png" alt="NutriBudget AI Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span class="logo-fallback" style="display:none;">LOGO</span>
+        </div>
+        <span class="badge-3d">NUTRIBUDGET AI</span>
+      </div>
+
+      <h1>Đăng nhập hệ thống</h1>
+      <p class="project-tagline">
+        NutriBudget AI – Hệ thống đề xuất thực đơn cá nhân hóa và tối ưu chi phí bằng khoa học dữ liệu.
+      </p>
+
+      <form id="login-form">
+        <div class="field-3d">
+          <label for="username">Tên người dùng </label>
+          <input id="username" type="text" placeholder="" required />
+        </div>
+
+        <div class="field-3d">
+          <label for="password">Mật khẩu</label>
+          <input id="password" type="password" placeholder="Nhập mật khẩu" required />
+        </div>
+
+        <button type="submit" class="btn-3d btn-primary block-motion tilt-3d" data-tilt-max="7">
+          ĐĂNG NHẬP VÀO CHATBOT
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== GIAO DIỆN CHATBOT 3D ==================== -->
+  <section id="chat-screen" class="chat-stage hidden">
+    <header class="topbar-3d">
+      <div class="brand-left">
+        <div id="topbar-logo-slot" class="logo-slot sm">
+          <img src="logo.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span class="logo-fallback" style="display:none;">LOGO</span>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">NutriBudget AI</span>
+          <span class="brand-sub">Đề xuất thực đơn cá nhân hóa &amp; tối ưu chi phí bằng khoa học dữ liệu</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="profile-3d block-3d">
+          <div id="avatar-circle" class="avatar-circle">BP</div>
+          <div class="profile-meta">
+            <span id="user-badge" class="profile-name">bonpro</span>
+            
+          </div>
+        </div>
+
+        <button id="logout-btn" type="button" class="btn-3d btn-logout block-motion tilt-3d" data-tilt-max="9">
+          
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="chat-feed-scroll">
+      <div class="chat-feed-inner">
+        <div class="hero-center block-3d tilt-3d" data-tilt-max="4">
+          <div class="card-glare"></div>
+          <div class="hero-center-badge">
+            <span id="hero-logo-slot" class="hero-avatar-ring">
+              <img src="logo.png" alt="NutriBot" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span class="hero-char-fallback" style="display:none;">NB</span>
+            </span>
+          </div>
+          <h2 id="hero-title-text">What would you like to know, bonpro?</h2>
+          <p class="hero-project-line">
+            NutriBudget AI – Hệ thống đề xuất thực đơn cá nhân hóa và tối ưu chi phí bằng khoa học dữ liệu.
+          </p>
+        </div>
+
+        <div id="messages-list" class="messages-list"></div>
+      </div>
+    </main>
+
+    <footer class="chat-bottom-dock">
+      <div class="chat-bottom-inner">
+        <div id="attachments-preview" class="attachments-preview hidden"></div>
+
+        <div class="composer-wrap">
+          <div id="plus-menu" class="plus-menu hidden" role="menu">
+            <button type="button" id="pick-image-btn" class="plus-menu-item" role="menuitem">
+              <span>🖼️</span>
+              <span>Chọn hình ảnh</span>
+            </button>
+            <button type="button" id="pick-file-btn" class="plus-menu-item" role="menuitem">
+              <span>📄</span>
+              <span>Chọn file</span>
+            </button>
+          </div>
+
+          <input id="image-picker" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/*" multiple hidden />
+          <input id="file-picker" type="file" accept=".csv,.txt,.pdf,.json,.xlsx,.xls,.doc,.docx" multiple hidden />
+
+          <form id="chat-form" class="composer-3d block-3d tilt-3d" data-tilt-max="4">
+            <div class="card-glare"></div>
+
+            <div class="composer-top-row">
+              <button
+                type="button"
+                id="plus-btn"
+                class="btn-3d btn-plus block-motion"
+                title="Chọn hình ảnh hoặc file (hoặc dán ảnh Ctrl+V)"
+                aria-label="Chọn hình ảnh hoặc file"
+              >
+                +
+              </button>
+
+              <textarea
+                id="prompt-input"
+                rows="1"
+                placeholder="Nhập câu hỏi, dán ảnh (Ctrl+V) hoặc bấm + để chọn ảnh/file..."
+              ></textarea>
+            </div>
+
+            <div class="composer-bar">
+              <div class="composer-left">
+                <button type="button" id="clear-btn" class="btn-3d btn-ghost xs block-motion">
+                  Xóa chat
+                </button>
+              </div>
+
+              <button type="submit" class="btn-3d btn-send-green block-motion" aria-label="Gửi câu hỏi">
+                ↑
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script src="data-replies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
